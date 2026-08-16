@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light dark;
+  --bg: #111214;
+  --panel: #1c1e22;
+  --text: #f2f2f2;
+  --muted: #9aa0a6;
+  --accent: #ffffff;
+  --danger: #ff5252;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 1.1rem;
+  margin: 8px 0 0;
+}
+
+.camera-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+#preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Mirror the live preview like a mirror; the captured photo is drawn
+     from the video element's actual (unmirrored) pixel data, so saved
+     images are not flipped. */
+  transform: scaleX(-1);
+}
+
+#status {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+}
+
+#status.error {
+  color: var(--danger);
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+}
+
+#camera-select {
+  position: absolute;
+  left: 0;
+  max-width: 40%;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.8rem;
+}
+
+#shutter-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#shutter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#shutter-btn[hidden] {
+  display: none;
+}
+
+.shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.1s ease;
+}
+
+#shutter-btn:active .shutter-inner {
+  transform: scale(0.85);
+}
+
+.result {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.result[hidden] {
+  display: none;
+}
+
+#result-img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.style-picker {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.style-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #333;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.style-btn.active {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+}
+
+#download-link,
+#retake-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#download-link {
+  background: var(--accent);
+  color: #111;
+}
+
+#retake-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #333;
+}

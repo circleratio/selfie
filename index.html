@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カメラ撮影</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>カメラ撮影</h1>
+
+    <div class="camera-wrap">
+      <video id="preview" autoplay playsinline muted></video>
+      <canvas id="capture-canvas" hidden></canvas>
+    </div>
+
+    <p id="status" role="status"></p>
+
+    <div class="controls">
+      <select id="camera-select" title="カメラを選択"></select>
+      <button id="shutter-btn" type="button" aria-label="撮影">
+        <span class="shutter-inner"></span>
+      </button>
+    </div>
+
+    <div id="result" class="result" hidden>
+      <img id="result-img" alt="撮影した写真">
+      <div id="style-picker" class="style-picker"></div>
+      <div class="result-actions">
+        <a id="download-link" download="photo.jpg">ダウンロード保存</a>
+        <button id="retake-btn" type="button">撮り直す</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="filters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
